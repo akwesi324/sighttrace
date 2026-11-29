@@ -1,0 +1,22 @@
+# SightTrace engagement scope.
+# Copy to scope.yml and fill in. Recon is refused for anything NOT listed here, and refused
+# entirely without the attestation below.
+
+engagement: "Acme Corp external assessment 2026-Q1"
+authorized_by: "Jane Doe, Acme CISO (authorization ref ACME-PT-2026-014)"
+
+# You are stating, on the record, that you are authorized to test these targets.
+attestation: >
+  I am authorized in writing to perform security testing against the domains and network
+  ranges listed in this file, and I will stay within them.
+
+# Optional: the scope stops working after this date.
+expires: "2026-12-31"
+
+domains:
+  - acme-corp.example
+  - acme-staging.example
+
+cidrs:
+  - 203.0.113.0/24
+  - 198.51.100.0/28

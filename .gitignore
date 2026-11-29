@@ -1,8 +1,18 @@
 __pycache__/
-*.pyc
-cache/
-.env
+*.py[cod]
+*.egg-info/
+build/
+dist/
 .venv/
-env/
 venv/
-.DS_Store
+.pytest_cache/
+.mypy_cache/
+.idea/
+.vscode/
+# Local runtime data
+.sighttrace/
+models/
+*.onnx
+reports/
+scope.yml
+!examples/scope.example.yml

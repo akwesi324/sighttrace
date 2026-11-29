@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sighttrace"
+version = "1.0.0"
+description = "Defensive security & privacy-audit toolkit: scoped recon, face verification/liveness, image privacy auditing, and deepfake/re-identification detection."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "Pillow>=10.0",
+    "numpy>=1.24",
+    "requests>=2.28",
+    "PyYAML>=6.0",
+    "opencv-python>=4.8",
+]
+
+[project.scripts]
+sighttrace = "sighttrace.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sighttrace*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

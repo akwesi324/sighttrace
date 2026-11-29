@@ -1,8 +1,9 @@
-opencv-python>=4.8.0
-pillow>=10.0.0
-numpy>=1.24.0
-requests>=2.31.0
-folium>=0.14.0
-facenet-pytorch>=2.5.3
-torch>=2.0.0
-torchvision>=0.15.0
+# Core (all used by default features)
+Pillow>=10.0
+numpy>=1.24
+requests>=2.28
+PyYAML>=6.0
+opencv-python>=4.8
+
+# Optional, for the accurate face backend (downloaded models via `sighttrace faceauth fetch-models`):
+#   the SFace/YuNet ONNX models ship through OpenCV itself, so no extra pip packages are required.
