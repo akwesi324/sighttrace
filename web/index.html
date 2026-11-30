@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SightTrace Console</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="scope-mark" aria-hidden="true"></span>
+      <div>
+        <h1>SightTrace</h1>
+        <p>Defensive security &amp; privacy console</p>
+      </div>
+    </div>
+    <div class="status">
+      <span class="dot" id="status-dot"></span>
+      <span id="status-text">connecting…</span>
+      <span class="local-chip" title="The server is bound to localhost only">local only</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav class="tools" id="tools">
+      <button class="tool active" data-tool="privacy"><b>Privacy</b><span>what an image leaks</span></button>
+      <button class="tool" data-tool="deepfake"><b>Deepfake</b><span>manipulation heuristics</span></button>
+      <button class="tool" data-tool="verify"><b>Face verify</b><span>1:1 match</span></button>
+      <button class="tool" data-tool="liveness"><b>Liveness</b><span>spoof check</span></button>
+      <button class="tool" data-tool="reid"><b>Re-ID risk</b><span>dataset exposure</span></button>
+      <button class="tool" data-tool="recon"><b>Recon</b><span>scoped attack surface</span></button>
+    </nav>
+
+    <section class="panel">
+      <!-- Privacy -->
+      <div class="tool-form" data-form="privacy">
+        <h2>Image privacy audit</h2>
+        <p class="lead">What does this photo reveal about you — GPS, device, timestamps? Runs on your file; nothing is uploaded anywhere but this local server.</p>
+        <label class="drop" data-input="privacy-file"><input type="file" accept="image/*" hidden /><span>Choose or drop an image</span></label>
+        <label class="check"><input type="checkbox" id="privacy-reverse" /> include reverse-image search links</label>
+        <button class="run" data-run="privacy">Run audit</button>
+      </div>
+
+      <!-- Deepfake -->
+      <div class="tool-form hidden" data-form="deepfake">
+        <h2>Deepfake / manipulation check</h2>
+        <p class="lead">Heuristic signals (ELA, spectral, noise) that flag an image for human review. Indicative, not proof.</p>
+        <label class="drop" data-input="deepfake-file"><input type="file" accept="image/*" hidden /><span>Choose or drop an image</span></label>
+        <button class="run" data-run="deepfake">Analyze</button>
+      </div>
+
+      <!-- Verify -->
+      <div class="tool-form hidden" data-form="verify">
+        <h2>1:1 face verification</h2>
+        <p class="lead">Is the candidate the same cooperative person as the reference? No search, no gallery — a two-image check for a login you run.</p>
+        <div class="two">
+          <label class="drop" data-input="verify-ref"><input type="file" accept="image/*" hidden /><span>Reference face</span></label>
+          <label class="drop" data-input="verify-cand"><input type="file" accept="image/*" hidden /><span>Candidate face</span></label>
+        </div>
+        <label class="check"><input type="checkbox" id="verify-basic" /> force offline baseline backend</label>
+        <button class="run" data-run="verify">Compare</button>
+      </div>
+
+      <!-- Liveness -->
+      <div class="tool-form hidden" data-form="liveness">
+        <h2>Passive liveness</h2>
+        <p class="lead">Estimate whether an image is a live capture or a printout/screen replay. Passive single-image heuristic.</p>
+        <label class="drop" data-input="liveness-file"><input type="file" accept="image/*" hidden /><span>Choose or drop an image</span></label>
+        <button class="run" data-run="liveness">Assess</button>
+      </div>
+
+      <!-- Re-ID -->
+      <div class="tool-form hidden" data-form="reid">
+        <h2>Re-identification risk</h2>
+        <p class="lead">For a face dataset your org owns: how re-identifiable are the people in it, so you can decide what to blur or down-res?</p>
+        <label class="drop" data-input="reid-files"><input type="file" accept="image/*" multiple hidden /><span>Choose or drop multiple images</span></label>
+        <button class="run" data-run="reid">Assess dataset</button>
+      </div>
+
+      <!-- Recon -->
+      <div class="tool-form hidden" data-form="recon">
+        <h2>Scoped recon</h2>
+        <p class="lead">Attack-surface mapping bound to an <b>authorized scope</b>. It refuses out-of-scope targets and won't run without an attestation.</p>
+        <textarea id="recon-scope" spellcheck="false" rows="9"></textarea>
+        <div class="recon-opts">
+          <label class="check"><input type="checkbox" id="recon-active" /> active service probing (authorized hosts only)</label>
+          <input type="password" id="recon-hibp" placeholder="HIBP API key (optional)" autocomplete="off" />
+        </div>
+        <button class="run" data-run="recon">Run recon</button>
+      </div>
+
+      <!-- Results -->
+      <div class="results" id="results">
+        <div class="placeholder">Results appear here.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© <span id="year"></span> MaskedOps · SightTrace does not identify unknown people or track anyone's location.</footer>
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

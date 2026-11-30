@@ -109,6 +109,12 @@ def cmd_reid(args) -> int:
     return 0
 
 
+def cmd_serve(args) -> int:
+    from .server import serve
+    serve(host=args.host, port=args.port)
+    return 0
+
+
 # ----------------------------------------------------------------- parser
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
@@ -167,6 +173,11 @@ def build_parser() -> argparse.ArgumentParser:
     ri.add_argument("folder")
     ri.add_argument("--basic", action="store_true")
     add_output(ri); ri.set_defaults(func=cmd_reid)
+
+    sv = sub.add_parser("serve", help="run the local web UI (browser frontend for all tools)")
+    sv.add_argument("--host", default="127.0.0.1", help="bind address (default: 127.0.0.1, local only)")
+    sv.add_argument("--port", type=int, default=8700)
+    sv.set_defaults(func=cmd_serve)
 
     return p
 

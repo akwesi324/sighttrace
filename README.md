@@ -28,7 +28,19 @@ default; for production-grade accuracy, fetch the SFace model once:
 python -m sighttrace faceauth fetch-models
 ```
 
-## Use
+## Web UI
+
+A local browser console for all the tools (dependency-free; Python stdlib, bound to `127.0.0.1`):
+
+```bash
+python -m sighttrace serve          # then open http://127.0.0.1:8700
+```
+
+The page sends images to the local backend as base64 and renders the same reports the CLI prints.
+Nothing leaves your machine except the network lookups that `recon` makes against the scope you
+authorize. The server does not expose a face-search or person-location endpoint.
+
+## Use (CLI)
 
 ```bash
 # Privacy: what does this photo reveal about me?
@@ -69,6 +81,8 @@ sighttrace/
   faceauth/          detection+embedding backends, 1:1 verify, liveness
   privacy/           EXIF / metadata leakage auditor
   defense/           deepfake heuristics, re-identification risk
+  server.py          local web backend (stdlib http.server)
+web/                 browser frontend (index.html, app.js, style.css)
 tests/               pytest suite
 examples/            scope.example.yml
 docs/ETHICS.md       what it does and the lines it will not cross
