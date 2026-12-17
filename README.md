@@ -103,4 +103,4 @@ report says so in its output.
 
 ---
 
-© 2026 MaskedOps. All rights reserved.
+<img src="web/black-ninja.svg" alt="" width="44" align="middle"> © 2026 MaskedOps. All rights reserved.
